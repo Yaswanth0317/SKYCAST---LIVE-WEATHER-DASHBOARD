@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyCast - Live weather dashboard with forecast and air quality information">
+  <title>SkyCast | Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">☁</span>
+      <div>
+        <h1>SkyCast</h1>
+        <p>Live Weather Dashboard</p>
+      </div>
+    </div>
+
+    <form id="searchForm" class="search-box">
+      <input id="cityInput" type="text" placeholder="Search city, e.g. Hyderabad" autocomplete="off" aria-label="City name">
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+  </header>
+
+  <main class="dashboard">
+    <aside class="sidebar">
+      <section class="glass current-card">
+        <p class="eyebrow">CURRENT WEATHER</p>
+        <h2 id="cityName">Search for a city</h2>
+        <div class="temperature"><span id="cityTemp">--</span><sup>°C</sup></div>
+        <p id="skyDesc" class="description">Enter a city above to get live weather.</p>
+
+        <div class="divider"></div>
+
+        <div class="info-line"><span>📅</span><span id="date">--</span></div>
+        <div class="info-line"><span>🕒</span><span id="time">--</span></div>
+      </section>
+
+      <section class="glass forecast-card">
+        <div class="section-heading">
+          <h3>5-Day Forecast</h3>
+          <span>Daily</span>
+        </div>
+        <div id="forecastContainer" class="forecast-list">
+          <p class="empty">Forecast will appear here.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section class="metrics-grid">
+        <article class="glass metric">
+          <span class="metric-icon">💧</span>
+          <div><small>Humidity</small><strong id="humidity">--</strong><em>%</em></div>
+        </article>
+        <article class="glass metric">
+          <span class="metric-icon">🌬️</span>
+          <div><small>Pressure</small><strong id="pressure">--</strong><em>hPa</em></div>
+        </article>
+        <article class="glass metric">
+          <span class="metric-icon">🌡️</span>
+          <div><small>Feels Like</small><strong id="feelsLike">--</strong><em>°C</em></div>
+        </article>
+        <article class="glass metric">
+          <span class="metric-icon">👁️</span>
+          <div><small>Visibility</small><strong id="visibility">--</strong><em>km</em></div>
+        </article>
+      </section>
+
+      <section class="two-column">
+        <article class="glass panel">
+          <div class="section-heading">
+            <h3>Air Quality</h3>
+            <span>Pollutants</span>
+          </div>
+          <div class="pollution-grid">
+            <div><b>CO</b><strong id="coValue">--</strong><small>μg/m³</small></div>
+            <div><b>SO₂</b><strong id="so2Value">--</strong><small>μg/m³</small></div>
+            <div><b>O₃</b><strong id="o3Value">--</strong><small>μg/m³</small></div>
+            <div><b>NO₂</b><strong id="no2Value">--</strong><small>μg/m³</small></div>
+          </div>
+          <p id="aqiLabel" class="subtle">Air quality data will appear after a search.</p>
+        </article>
+
+        <article class="glass panel">
+          <div class="section-heading">
+            <h3>Sunrise & Sunset</h3>
+            <span>Local time</span>
+          </div>
+          <div class="sun-grid">
+            <div class="sun-item"><span>🌅</span><div><small>Sunrise</small><strong id="sunriseTime">--</strong></div></div>
+            <div class="sun-item"><span>🌇</span><div><small>Sunset</small><strong id="sunsetTime">--</strong></div></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="glass panel hourly-panel">
+        <div class="section-heading">
+          <h3>Today's Forecast</h3>
+          <span>Next available hours</span>
+        </div>
+        <div id="todayTempContainer" class="hourly-list">
+          <p class="empty">Hourly forecast will appear here.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>SkyCast • Weather data powered by OpenWeather</footer>
+  <script src="app.js"></script>
+</body>
+</html>
